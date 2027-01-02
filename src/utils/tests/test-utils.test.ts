@@ -6,7 +6,7 @@ describe('TestUtils', () => {
   describe('asMockedFunction', () => {
     // Typing check for (T) => jest.MockedFunction<T>.
     it('should return the same function and cast to a mocked function type', () => {
-      const function_ = (n: number) => n.toString();
+      const function_ = (n: number) => String(n);
       const functionMock: MockedFunction<typeof function_> = TestUtils.asMockedFunction(function_);
 
       expect(functionMock).toBe(function_);
